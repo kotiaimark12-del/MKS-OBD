@@ -9,7 +9,7 @@ public partial class MainWindow
     // Name, glow colour, accent. Classic keeps the built-in colours.
     private static readonly (string Name, string Glow, string Accent)[] ColorStyles =
     {
-        ("Turquoise", "#14B8C4", "#0C93A8"), ("Warm", "#F2A65A", "#C96A2B"), ("Classic", "", "#4F5BE8"), ("Ocean", "#0EA5C6", "#0E8FB5"), ("Forest", "#22A06B", "#1F8A5C"),
+        ("Red", "#D62839", "#C62828"), ("Turquoise", "#14B8C4", "#0C93A8"), ("Warm", "#F2A65A", "#C96A2B"), ("Classic", "", "#4F5BE8"), ("Ocean", "#0EA5C6", "#0E8FB5"), ("Forest", "#22A06B", "#1F8A5C"),
         ("Sunset", "#F0703A", "#D9572B"), ("Purple", "#9B6BF2", "#7C4DDB"), ("Ruby", "#E0486A", "#C73357")
     };
 

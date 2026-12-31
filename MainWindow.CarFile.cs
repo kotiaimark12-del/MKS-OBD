@@ -15,6 +15,33 @@ public partial class MainWindow
         if (_liveCts != null) { EvText.Text = "Stop live data first."; return; }
         var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "Choose an OBDb JSON file" });
         if (files.Count == 0) return;
+        await ReadSignalFile(uds, files[0].OpenReadAsync, _ => true);
+    }
+
+    // Built-in data: github.com/OBDb/Toyota-Camry-Hybrid (CC BY-SA 4.0), unmodified.
+    private async void OnCamry(object? sender, RoutedEventArgs e)
+    {
+        if (_client is not IUdsClient uds) { EvText.Text = "Connect an ELM327 or J2534 adapter first."; return; }
+        if (_liveCts != null) { EvText.Text = "Stop live data first."; return; }
+        await ReadSignalFile(uds,
+            () => Task.FromResult(Avalonia.Platform.AssetLoader.Open(new Uri("avares://ObdScanner/assets/camry-hybrid.json"))),
+            c => c.GetProperty("hdr").GetString() == "7D2" && AppliesTo(c, 2025));
+    }
+
+    private static bool AppliesTo(JsonElement c, int year)
+    {
+        if (!c.TryGetProperty("filter", out var f)) return true;
+        if (f.TryGetProperty("years", out var years) && years.EnumerateArray().Any(y => y.GetInt32() == year)) return true;
+        bool hasFrom = f.TryGetProperty("from", out var from), hasTo = f.TryGetProperty("to", out var to);
+        if (hasFrom && hasTo)
+            return from.GetInt32() <= to.GetInt32()
+                ? year >= from.GetInt32() && year <= to.GetInt32()
+                : year >= from.GetInt32() || year <= to.GetInt32();
+        return hasFrom ? year >= from.GetInt32() : hasTo && year <= to.GetInt32();
+    }
+
+    private async Task ReadSignalFile(IUdsClient uds, Func<Task<Stream>> open, Func<JsonElement, bool> wanted)
+    {
         CarFileBtn.IsEnabled = EvBtn.IsEnabled = false;
         CellPanel.Children.Clear();
         ClearReport();
@@ -22,11 +49,12 @@ public partial class MainWindow
         int shown = 0, silent = 0, skipped = 0;
         await Run(async () =>
         {
-            await using var stream = await files[0].OpenReadAsync();
+            await using var stream = await open();
             using var doc = await JsonDocument.ParseAsync(stream);
             foreach (var c in doc.RootElement.GetProperty("commands").EnumerateArray())
             {
                 if (!ReferenceEquals(_client, uds)) break; // disconnected
+                if (!wanted(c)) continue;
                 var cmd = c.GetProperty("cmd").EnumerateObject().First();
                 string hdr = c.GetProperty("hdr").GetString()!;
                 // Extended and 29-bit addressing are not supported.

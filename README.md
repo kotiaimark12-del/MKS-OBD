@@ -86,3 +86,6 @@ The health check idea comes from [Caruspex](https://github.com/SenseiIssei/Carus
 
 ## Other cars
 Download `signalsets/v3/default.json` for your model from https://github.com/OBDb (CC BY-SA 4.0), then open EV / hybrid > "Any car: load OBDb file". Coverage differs a lot between models.
+
+## Data credits
+assets/camry-hybrid.json is from https://github.com/OBDb/Toyota-Camry-Hybrid, unmodified, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).

@@ -32,12 +32,14 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         MakeBox.ItemsSource = Makes;
+        ManMake.ItemsSource = Makes;
         UpdateTiles();
         InitColorStyles();
+        Opened += (_, _) => Show(Array.IndexOf(_pages, HomePage));
         _gauges[0x0C] = RpmG; _gauges[0x0D] = SpeedG; _gauges[0x05] = CoolG; _gauges[0x04] = LoadG;
         _gauges[0x11] = ThrG; _gauges[0x0F] = IatG;   _gauges[0x10] = MafG;
-        _pages = new Control[] { DashPage, GraphPage, CodesPage, InfoPage, ModulesPage, ServicesPage, BatteryPage, ToolsPage, CodingPage, ConnectPage, SettingsPage, HealthPage, EvPage, GlossaryPage, MapPage };
-        _navs = new[] { NavDash, NavGraph, NavCodes, NavInfo, NavModules, NavServices, NavBattery, NavTools, NavCoding, NavConnect, NavSettings, NavHealth, NavEv, NavGlossary, NavMap };
+        _pages = new Control[] { DashPage, GraphPage, CodesPage, InfoPage, ModulesPage, ServicesPage, BatteryPage, ToolsPage, CodingPage, ConnectPage, SettingsPage, HealthPage, EvPage, GlossaryPage, MapPage, HomePage, SmartPage };
+        _navs = new[] { NavDash, NavGraph, NavCodes, NavInfo, NavModules, NavServices, NavBattery, NavTools, NavCoding, NavConnect, NavSettings, NavHealth, NavEv, NavGlossary, NavMap, NavHome, NavSmart };
         for (int i = 0; i < _navs.Length; i++) { int p = i; _navs[i].Click += (_, _) => Show(p); }
 
         ConnectBtn.Click += OnConnect;

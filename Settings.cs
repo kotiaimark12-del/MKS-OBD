@@ -5,8 +5,8 @@ namespace ObdScanner;
 public class AppSettings
 {
     public string Theme { get; set; } = "Light";      // Dark | Light | System
-    public string ColorStyle { get; set; } = "Turquoise";
-    public string Accent { get; set; } = "#0C93A8";
+    public string ColorStyle { get; set; } = "Red";
+    public string Accent { get; set; } = "#C62828";
     public string Units { get; set; } = "Metric";    // Metric | Imperial
     public string? HiddenGauges { get; set; } = "";   // comma-separated PID hex, e.g. "15,17"
 

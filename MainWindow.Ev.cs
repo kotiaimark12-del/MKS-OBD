@@ -127,10 +127,12 @@ public partial class MainWindow
                     {
                         // Stop at the first gap, so the cell numbers stay correct.
                         if (await Read(did) is not { Length: >= 36 } b) break;
-                        cells.AddRange(b.Skip(4).Take(32).Select(x => x / 50.0).Where(v => v is >= 1.0 and <= 4.8));
+                        cells.AddRange(b.Skip(4).Take(32).Where(x => x != 0xFF).Select(x => x / 50.0));
                     }
                 }
                 finally { await uds.DeselectModuleAsync(); }
+                // Unused slots at the end of the last block read as zero.
+                while (cells.Count > 0 && cells[^1] == 0) cells.RemoveAt(cells.Count - 1);
             }
             else lines.Add("Cell reading needs an ELM327 or J2534 adapter.");
 
@@ -139,6 +141,20 @@ public partial class MainWindow
                 double min = cells.Min(), max = cells.Max(), mv = (max - min) * 1000;
                 lines.Add($"{cells.Count} {(toyota ? "blocks" : "cells")} read. Lowest {min:0.00} V, highest {max:0.00} V, spread {mv:0} mV.");
                 lines.Add("Compare the spread with the maker's limit for this car.");
+                // Rule of thumb, not a maker limit: compare each cell with the middle value.
+                double median = cells.OrderBy(v => v).ElementAt(cells.Count / 2);
+                double limit = toyota ? 0.3 : 0.1, floor = toyota ? 10.0 : 2.5;
+                var dead = new List<int>();
+                var weak = new List<int>();
+                for (int i = 0; i < cells.Count; i++)
+                {
+                    if (cells[i] < floor) dead.Add(i + 1);
+                    else if (median - cells[i] > limit) weak.Add(i + 1);
+                }
+                string unit = toyota ? "blocks" : "cells";
+                lines.Add($"Very low or possibly dead {unit}: {dead.Count}" + (dead.Count > 0 ? $" (#{string.Join(", #", dead)})" : ""));
+                lines.Add($"Possibly weak {unit}: {weak.Count}" + (weak.Count > 0 ? $" (#{string.Join(", #", weak)})" : ""));
+                lines.Add("A single reading cannot prove a cell is dead or healthy.");
                 for (int i = 0; i < cells.Count; i++)
                 {
                     var tint = cells[i] == min && max > min ? "#66E5484D" : cells[i] == max && max > min ? "#664C9DFF" : "#22A9C4E8";
@@ -152,6 +168,14 @@ public partial class MainWindow
             }
             else if (camry) lines.Add("Block voltages and health are not available for this car yet.");
             else lines.Add("No cell data. Check the car selected above; other layouts are not supported.");
+            try
+            {
+                var battery = (await _client!.ReadDtcsAsync()).Where(c => c.StartsWith("P0A") || (camry || toyota) && c.StartsWith("P30")).ToList();
+                lines.Add(battery.Count == 0
+                    ? "No hybrid battery codes returned by this check. Other computers may still hold codes."
+                    : "Hybrid system codes found: " + string.Join(", ", battery) + ". Have them diagnosed.");
+            }
+            catch (Exception ex) { Log("Hybrid codes: " + ex.Message); lines.Add("Hybrid codes could not be read."); }
             _cells = cells; _quality = "live"; _car = (EvCar.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
             UpdateTiles();
             EvText.Text = string.Join("\n", lines);

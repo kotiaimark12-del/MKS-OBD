@@ -18,6 +18,8 @@
         </StackPanel>
         <ScrollViewer><StackPanel Name="NavStack" Spacing="2">
 <TextBlock Classes="group" Text="Overview" />
+<Button Name="NavHome" Classes="nav" Content="⌂   Home" />
+<Button Name="NavSmart" Classes="nav" Content="◎   Intelligent Diagnosis" />
 <Button Name="NavDash" Classes="nav active" Content="◉   Dashboard" />
 <Button Name="NavConnect" Classes="nav" Content="⌁   Connection" />
 <Button Name="NavInfo" Classes="nav" Content="ⓘ   Vehicle info" />
@@ -72,6 +74,7 @@
             <Button Classes="ghost" Content="Export report…" Click="OnExport" />
           </WrapPanel>
           <Button Name="CarFileBtn" Classes="ghost" Content="Any car: load OBDb file…" Click="OnCarFile" />
+          <Button Classes="primary" Content="2025 Camry hybrid battery" Click="OnCamry" />
           <UniformGrid Columns="4">
             <Border Classes="card" Margin="0,0,8,0"><TextBlock Name="TileSoc" /></Border>
             <Border Classes="card" Margin="0,0,8,0"><TextBlock Name="TileSoh" /></Border>
@@ -116,6 +119,132 @@
         </Viewbox>
         <ScrollViewer Grid.Row="2"><TextBlock Name="MapText" TextWrapping="Wrap" Text="Front of the car is on the left. Areas are general, not the exact part position." /></ScrollViewer>
       </Grid>
+
+      <DockPanel Classes="page" Name="HomePage" Margin="16" IsVisible="False">
+        <Border DockPanel.Dock="Top" Background="#C62828" CornerRadius="16" Padding="16,10" Margin="6,0,6,8">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image Source="/assets/mks.png" Height="44" />
+            <TextBlock Text="MKS OBD" FontSize="24" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <Button DockPanel.Dock="Top" Tag="NavSmart" Click="OnTile" Background="#C62828" Foreground="White" FontSize="20" FontWeight="Bold" Content="INTELLIGENT DIAGNOSIS" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="16" Margin="6,0,6,6" />
+        <Button DockPanel.Dock="Top" Click="OnFaultReport" Classes="ghost" Content="DIAGNOSTIC REPORT (all engine fault codes)" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12" Margin="6,0,6,6" />
+        <ScrollViewer><UniformGrid Columns="4" VerticalAlignment="Top">
+<Button Classes="ghost" Tag="NavConnect" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#1E88E5" HorizontalAlignment="Center"><TextBlock Text="⇄" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Connect" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavHealth" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#E53935" HorizontalAlignment="Center"><TextBlock Text="✚" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Health check" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavCodes" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#FB8C00" HorizontalAlignment="Center"><TextBlock Text="!" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Fault codes" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavGraph" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#00897B" HorizontalAlignment="Center"><TextBlock Text="∿" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Live data" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavModules" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#3949AB" HorizontalAlignment="Center"><TextBlock Text="▦" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="All modules" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavServices" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#6D4C41" HorizontalAlignment="Center"><TextBlock Text="⚙" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Service functions" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavEv" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#43A047" HorizontalAlignment="Center"><TextBlock Text="⚡" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="EV / hybrid" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavInfo" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#0097A7" HorizontalAlignment="Center"><TextBlock Text="i" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Vehicle info" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavMap" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#8E24AA" HorizontalAlignment="Center"><TextBlock Text="◇" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Car map" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavBattery" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#558B2F" HorizontalAlignment="Center"><TextBlock Text="▮" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="12 V battery" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavCoding" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#5E35B1" HorizontalAlignment="Center"><TextBlock Text="✎" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Coding Studio" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavTools" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#F4511E" HorizontalAlignment="Center"><TextBlock Text="★" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Tools" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavGlossary" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#546E7A" HorizontalAlignment="Center"><TextBlock Text="?" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Glossary" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+<Button Classes="ghost" Tag="NavSettings" Click="OnTile" Height="118" Margin="6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+  <StackPanel Spacing="8">
+    <Border Width="52" Height="52" CornerRadius="14" Background="#455A64" HorizontalAlignment="Center"><TextBlock Text="☰" FontSize="26" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+    <TextBlock Text="Settings" TextAlignment="Center" TextWrapping="Wrap" />
+  </StackPanel>
+</Button>
+        </UniformGrid></ScrollViewer>
+      </DockPanel>
+
+      <ScrollViewer Classes="page" Name="SmartPage" IsVisible="False">
+        <StackPanel Margin="24" Spacing="12">
+          <TextBlock Text="Intelligent Diagnosis" FontSize="28" FontWeight="SemiBold" />
+          <CheckBox Name="OnlineVin" IsChecked="True" Content="Look up my VIN online (sends it to the US NHTSA database)" />
+          <Button Name="SmartBtn" Classes="primary" Content="Identify my vehicle" Click="OnSmart" />
+          <ProgressBar Name="SmartBar" IsIndeterminate="True" IsVisible="False" Foreground="#C62828" />
+          <TextBlock Name="SmartStage" TextWrapping="Wrap" Text="Plug in the adapter and switch the ignition on." />
+          <Border Name="CarCard" Classes="card" Padding="18" IsVisible="False">
+            <StackPanel Spacing="10">
+              <TextBlock Name="CarText" TextWrapping="Wrap" />
+              <WrapPanel>
+                <Button Classes="primary" Content="START FULL DIAGNOSIS" Click="OnWelcomeReport" Margin="0,0,8,0" />
+                <Button Classes="ghost" Content="CHANGE VEHICLE" Click="OnChangeCar" />
+              </WrapPanel>
+            </StackPanel>
+          </Border>
+          <Expander Name="ManualBox" Header="Enter vehicle manually" HorizontalAlignment="Stretch">
+            <StackPanel Spacing="8">
+              <TextBox Name="ManVin" Watermark="VIN (optional)" />
+              <ComboBox Name="ManMake" PlaceholderText="Manufacturer" />
+              <TextBox Name="ManModel" Watermark="Model" />
+              <TextBox Name="ManYear" Watermark="Year" />
+              <TextBox Name="ManEngine" Watermark="Engine" />
+              <Button Classes="ghost" Content="Use these details" Click="OnManualCar" />
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+      </ScrollViewer>
 
       <!-- Dashboard -->
       <Grid Classes="page" Name="DashPage" RowDefinitions="Auto,2*,*" Margin="24">
@@ -176,6 +305,8 @@
 <Button  Name="ReportBtn" Classes="primary" Content="Check my car" Margin="0,0,8,8" />
 <Button Name="ReadyBtn" Classes="ghost" Content="Ready for inspection?" Margin="0,0,8,8" />
 <Button Click="OnSpecs" Classes="ghost" Content="About my car" Margin="0,0,8,8" />
+<Button Click="OnHours" Classes="ghost" Content="Engine hours" Margin="0,0,8,8" />
+<Button Click="OnFaultReport" Classes="ghost" Content="Fault code report" Margin="0,0,8,8" />
 </WrapPanel>
 <Expander Header="More tools" HorizontalAlignment="Stretch">
 <StackPanel>
